@@ -1,0 +1,10 @@
+flask
+paho-mqtt
+RPi.GPIO
+gpiozero
+mfrc522
+requests
+flask_cors
+python-telegram-bot
+aiohttp
+python-telegram-bot[job-queue]

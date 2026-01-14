@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista użytkowników</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='panel.css') }}">
+    <style>
+        .users-wrap {
+            margin-top: 20px;
+        }
+        .users-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .users-header a {
+            color: #7fd6ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .users-header a:hover {
+            text-decoration: underline;
+        }
+        table.users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        table.users-table th,
+        table.users-table td {
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        table.users-table th {
+            background: rgba(12, 20, 35, 0.95);
+            text-align: left;
+        }
+        table.users-table td {
+            background: rgba(7, 13, 24, 0.95);
+        }
+        .users-actions form {
+            display: inline;
+        }
+        .btn-danger {
+            border: none;
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            background: #ff4d4d;
+            color: #140000;
+        }
+        .btn-danger:hover {
+            background: #ff6767;
+        }
+        .btn-primary-link {
+            border: none;
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            background: #00d26a;
+            color: #031008;
+            box-shadow: 0 0 16px rgba(0, 210, 106, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary-link:hover {
+            background: #12f07f;
+            box-shadow: 0 0 22px rgba(0, 210, 106, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista użytkowników</h1>
+
+        <div class="users-wrap">
+            <div class="users-header">
+                <a href="{{ url_for('home') }}">← Powrót do panelu</a>
+                <a class="btn-primary-link" href="{{ url_for('users_new') }}">Dodaj nowego użytkownika</a>
+            </div>
+
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Login</th>
+                        <th>Hasło (tekstowo)</th>
+                        <th>Rola</th>
+                        <th>Aktywny</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.login }}</td>
+                        <td>{{ u.password }}</td>
+                        <td>{{ u.role }}</td>
+                        <td>{{ 'tak' if u.active else 'nie' }}</td>
+                        <td class="users-actions">
+                            <form action="{{ url_for('users_delete', user_id=u.id) }}" method="POST"
+                                  onsubmit="return confirm('Usunąć użytkownika {{ u.login }}?');">
+                                <button class="btn-danger" type="submit">Usuń</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

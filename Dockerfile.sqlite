@@ -1,0 +1,9 @@
+FROM alpine:3.20
+
+# instalacja sqlite3 w obrazie (działa na ARM i x86)
+RUN apk add --no-cache sqlite
+
+WORKDIR /db
+
+# utrzymujemy kontener przy życiu, żeby można było wchodzić przez docker exec
+CMD ["tail", "-f", "/dev/null"]

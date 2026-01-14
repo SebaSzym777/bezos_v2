@@ -1,0 +1,17 @@
+homeassistant:
+  enabled: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://localhost:1883
+serial:
+  port: /dev/ttyACM0   # albo /dev/ttyUSB0 – zależy co wykryje system
+  adapter: zstack
+frontend:
+  enabled: true
+  port: 8080
+advanced:
+  log_level: info
+  pan_id: 6754
+devices: devices.yaml
+groups: groups.yaml
+version: 4

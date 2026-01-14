@@ -180,6 +180,31 @@
                 alert(`Błąd połączenia przy potwierdzaniu alarmu: ${error}`);
             });
         }
+
+        const telegram_subscribe = async () => {
+            var token = "";
+            var has_error = false;
+
+            await fetch("/api/telegram_subscribe", {
+                method: "GET",
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                token = data.token;
+            })
+            .catch(error => {
+                alert(`Wystąpił problem przy próbie subskrypcji: ${error}`);
+                console.log(error);
+                has_error = true;
+            });
+
+            if (has_error)
+                return;
+            
+            const url = `https://t.me/bezos_alarm_bot?start=${token}`;
+            window.open(url, "_blank").focus();
+        }
     </script>
 </head>
 
@@ -191,9 +216,11 @@
             <button onclick="change_alarm_state(true)">Uzbrój alarm</button>
             <button onclick="change_alarm_state(false)">Rozbrój alarm</button>
             <button onclick="alarm_accept()">Potwierdź alarm</button>
-            <a href="/devices">
-                <button>Urządzenia</button>
-            </a>
+        </div>
+
+        <div class="sub-controls">
+            <a href="/devices"><button>Urządzenia</button></a>
+            <a href="/users"><button>Użytkownicy</button></a>
         </div>
 
         <div class="status">
@@ -208,6 +235,11 @@
         <h2>Czujniki ruchu</h2>
         <div id="devices_list">
             <!-- Czujniki będą wstawiane dynamicznie -->
+        </div>
+
+        <div id="telegram">
+            <p id="telegram_p">Subskrybuj na Telegramie!</p>
+            <button onclick="telegram_subscribe()">Subskrybuj</button>
         </div>
     </div>
 </body>

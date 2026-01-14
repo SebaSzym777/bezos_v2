@@ -1,0 +1,82 @@
+services:
+  alarm_app:              
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: alarm_app
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    devices:
+      - "/dev/gpiomem:/dev/gpiomem"
+      - "/dev/spidev0.0:/dev/spidev0.0"
+      - "/dev/spidev0.1:/dev/spidev0.1"
+    environment:
+      - TZ=Europe/Warsaw
+      - IP_ALARM=http://10.35.130.120:5001
+    command: ["python", "app.py"]   #  app.py
+
+  alarm_api:                
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: alarm_api
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    devices:
+      - "/dev/gpiomem:/dev/gpiomem"
+    environment:
+      - TZ=Europe/Warsaw
+      - ALARM_PASSPHRASE=admin123
+      - DATABASE_URL=sqlite:////db/alarm_users.db
+    command: ["python", "alarm.py"] # alarm.py
+    volumes:
+      - ./db:/db
+
+  alarm_db:
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlite
+    container_name: alarm_db
+    restart: unless-stopped
+    working_dir: /db
+    volumes:
+      - ./db:/db
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./mosquitto_data:/mosquitto/data
+      - ./mosquitto_log:/mosquitto/log
+
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./zigbee2mqtt_data:/app/data
+    devices:
+      - "/dev/ttyACM0:/dev/ttyACM0"
+    environment:
+      - TZ=Europe/Warsaw
+
+  telegram_bot:
+    build:
+      context: .              
+      dockerfile: Dockerfile.telegram_bot
+    container_name: telegram_bot
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TELEGRAM_BOT_TOKEN=TU_WKLEJ_TOKEN_BOTA
+      - TOKEN_VERIFY_URL=http://127.0.0.1:5000/api/telegram_username_token_valid
+    command: ["python", "telegram_bot.py"]
+    volumes:
+      - ./:/app

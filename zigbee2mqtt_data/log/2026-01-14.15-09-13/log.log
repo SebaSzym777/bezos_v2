@@ -1,0 +1,35 @@
+[2026-01-14 16:09:13] info: 	z2m: Logging to console, file (filename: log.log)
+[2026-01-14 16:09:13] info: 	z2m: Starting Zigbee2MQTT version 2.6.3 (commit #6e001b48ec278c6c141579c9eacc045f190fc289
+)
+[2026-01-14 16:09:13] info: 	z2m: Starting zigbee-herdsman (6.3.2)
+[2026-01-14 16:09:13] info: 	zh:zstack:znp: Opening SerialPort with {"path":"/dev/ttyACM0","baudRate":115200,"rtscts":false,"autoOpen":false}
+[2026-01-14 16:09:13] info: 	zh:zstack:znp: Serialport opened
+[2026-01-14 16:09:14] info: 	z2m: zigbee-herdsman started (resumed)
+[2026-01-14 16:09:14] info: 	z2m: Coordinator firmware version: '{"meta":{"maintrel":3,"majorrel":2,"minorrel":6,"product":0,"revision":20201127,"transportrev":2},"type":"ZStack12"}'
+[2026-01-14 16:09:14] info: 	z2m: 0xa4c138d295489bad (0xa4c138d295489bad): ZMS-102 - Tuya Motion sensor (EndDevice)
+[2026-01-14 16:09:14] info: 	z2m: 0x086bd7fffe2a0491 (0x086bd7fffe2a0491): Not supported (Unknown)
+[2026-01-14 16:09:14] info: 	z2m: Currently 2 devices are joined.
+[2026-01-14 16:09:14] info: 	z2m: Connecting to MQTT server at mqtt://localhost:1883
+[2026-01-14 16:09:14] info: 	z2m: Connected to MQTT server
+[2026-01-14 16:09:14] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/state', payload '{"state":"online"}'
+[2026-01-14 16:09:14] info: 	z2m: Started frontend on port 8080
+[2026-01-14 16:09:14] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"occupancy":false,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:09:14] info: 	z2m: Zigbee2MQTT started!
+[2026-01-14 16:18:25] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":86,"occupancy":true,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:18:41] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":97,"occupancy":false,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:19:15] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/health', payload '{"response_time":1768403955338,"os":{"load_average":[0.16,0.18,0.11],"memory_used_mb":821.73,"memory_percent":20.291},"process":{"uptime_sec":602,"memory_used_mb":100.38,"memory_percent":2.4785},"mqtt":{"connected":true,"queued":0,"published":15,"received":0},"devices":{"0xa4c138d295489bad":{"messages":2,"messages_per_sec":0.0401,"leave_count":0,"network_address_changes":0}}}'
+[2026-01-14 16:29:15] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/health', payload '{"response_time":1768404555339,"os":{"load_average":[0.07,0.11,0.09],"memory_used_mb":742.28,"memory_percent":18.3291},"process":{"uptime_sec":1202,"memory_used_mb":100.38,"memory_percent":2.4785},"mqtt":{"connected":true,"queued":0,"published":17,"received":0},"devices":{"0xa4c138d295489bad":{"messages":2,"messages_per_sec":0.0031,"leave_count":0,"network_address_changes":0}}}'
+[2026-01-14 16:31:16] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":92,"occupancy":true,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:31:34] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":78,"occupancy":false,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:37:34] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":86,"occupancy":true,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:37:52] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"linkquality":99,"occupancy":false,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:39:15] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/health', payload '{"response_time":1768405155341,"os":{"load_average":[0.02,0.1,0.09],"memory_used_mb":768.02,"memory_percent":18.9645},"process":{"uptime_sec":1802,"memory_used_mb":100.38,"memory_percent":2.4785},"mqtt":{"connected":true,"queued":0,"published":27,"received":0},"devices":{"0xa4c138d295489bad":{"messages":6,"messages_per_sec":0.0048,"leave_count":0,"network_address_changes":0}}}'
+[2026-01-14 16:46:11] error: 	z2m: Not connected to MQTT server!
+[2026-01-14 16:46:11] error: 	z2m: Cannot send message: topic: 'zigbee2mqtt/bridge/state', payload: '{"state":"offline"}
+[2026-01-14 16:46:11] info: 	z2m: Disconnecting from MQTT server
+[2026-01-14 16:46:11] info: 	z2m: Stopping zigbee-herdsman...
+[2026-01-14 16:46:11] info: 	zh:controller: Wrote coordinator backup to '/app/data/coordinator_backup.json'
+[2026-01-14 16:46:11] info: 	zh:zstack:znp: closing
+[2026-01-14 16:46:11] info: 	zh:zstack:znp: Port closed
+[2026-01-14 16:46:11] info: 	z2m: Stopped zigbee-herdsman
+[2026-01-14 16:46:11] info: 	z2m: Stopped Zigbee2MQTT

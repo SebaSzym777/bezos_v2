@@ -51,7 +51,7 @@
         }
 
         const change_alarm_state = on => {
-            const action_string = on ? "uzbroiæ" : "rozbroiæ";
+            const action_string = on ? "uzbroiï¿½" : "rozbroiï¿½";
 
             fetch(ip_alarm + "/change_alarm_state", {
                 method: "POST",
@@ -61,11 +61,11 @@
             .then(response => response.json())
             .then(data => {
                 alert(data.status === "ok"
-                    ? `Uda³o siê ${action_string} alarm: ${data.message}`
-                    : `B³¹d: nie uda³o siê ${action_string} alarmu: ${data.message}`);
+                    ? `Udaï¿½o siï¿½ ${action_string} alarm: ${data.message}`
+                    : `Bï¿½ï¿½d: nie udaï¿½o siï¿½ ${action_string} alarmu: ${data.message}`);
             })
             .catch(error => {
-                alert(`B³¹d po³¹czenia: ${error}`);
+                alert(`Bï¿½ï¿½d poï¿½ï¿½czenia: ${error}`);
             });
         };
 
@@ -78,11 +78,11 @@
             .then(response => response.json())
             .then(data => {
                 alert(data.status === "ok"
-                    ? (data.actually_accepted ? `Alarm potwierdzony: ${data.message}` : `Nie by³o aktywnego alarmu: ${data.message}`)
-                    : `B³¹d: ${data.message}`);
+                    ? (data.actually_accepted ? `Alarm potwierdzony: ${data.message}` : `Nie byï¿½o aktywnego alarmu: ${data.message}`)
+                    : `Bï¿½ï¿½d: ${data.message}`);
             })
             .catch(error => {
-                alert(`B³¹d po³¹czenia: ${error}`);
+                alert(`Bï¿½ï¿½d poï¿½ï¿½czenia: ${error}`);
             });
         };
 
@@ -144,7 +144,7 @@
             });
         }, 1000);
 
-        // ?? Dynamiczne odœwie¿anie listy czujników
+        // ?? Dynamiczne odï¿½wieï¿½anie listy czujnikï¿½w
         setInterval(() => {
             fetch("/devices_data")
             .then(res => res.json())
@@ -160,13 +160,13 @@
                     const color = isActive ? colors.red : colors.grey;
 
                     sensorDiv.appendChild(create_indicator(color));
-                    sensorDiv.appendChild(document.createTextNode(deviceId + (isActive ? " – WYKRYTO RUCH" : " – brak ruchu")));
+                    sensorDiv.appendChild(document.createTextNode(deviceId + (isActive ? " ï¿½ WYKRYTO RUCH" : " ï¿½ brak ruchu")));
 
                     listContainer.appendChild(sensorDiv);
                 });
             })
             .catch(err => {
-                console.log("B³¹d pobierania danych o czujnikach:", err);
+                console.log("Bï¿½ï¿½d pobierania danych o czujnikach:", err);
             });
         }, 1000);
     </script>
@@ -177,10 +177,10 @@
         <h1>Panel alarmowy</h1>
 
         <div class="controls">
-            <button onclick="change_alarm_state(true)">Uzbrój alarm</button>
-            <button onclick="change_alarm_state(false)">Rozbrój alarm</button>
-            <button onclick="alarm_accept()">PotwierdŸ alarm</button>
-            <a href="/devices"><button>Urz¹dzenia</button></a>
+            <button onclick="change_alarm_state(true)">Uzbrï¿½j alarm</button>
+            <button onclick="change_alarm_state(false)">Rozbrï¿½j alarm</button>
+            <button onclick="alarm_accept()">Potwierdï¿½ alarm</button>
+            <a href="/devices"><button>Urzï¿½dzenia</button></a>
         </div>
 
         <div class="status">
@@ -192,7 +192,7 @@
         <div class="sensor-list">
             <h2>Czujniki ruchu</h2>
             <div id="sensors_list">
-                <!-- czujniki bêd¹ wstawiane tutaj -->
+                <!-- czujniki bï¿½dï¿½ wstawiane tutaj -->
             </div>
         </div>
     </div>

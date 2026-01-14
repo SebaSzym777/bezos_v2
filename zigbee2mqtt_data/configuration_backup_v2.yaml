@@ -1,0 +1,19 @@
+homeassistant: false
+permit_join: true
+
+mqtt:
+  base_topic: zigbee2mqtt
+  server: 'mqtt://localhost:1883'
+
+serial:
+  port: /dev/ttyACM0    # tu wstaw swój port, np. /dev/ttyUSB0 jeśli taki masz
+
+frontend:
+  port: 8080
+
+advanced:
+  log_level: info
+  pan_id: 6754
+
+devices: devices.yaml
+groups: groups.yaml

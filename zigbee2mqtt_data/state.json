@@ -1,0 +1,10 @@
+{
+    "0xa4c138d295489bad": {
+        "battery": 84,
+        "keep_time": 30,
+        "voltage": 2900,
+        "sensitivity": "medium",
+        "occupancy": false,
+        "battery_low": false
+    }
+}

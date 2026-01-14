@@ -1,0 +1,13 @@
+[2026-01-14 16:03:32] info: 	z2m: Logging to console, file (filename: log.log)
+[2026-01-14 16:03:32] info: 	z2m: Starting Zigbee2MQTT version 2.6.3 (commit #6e001b48ec278c6c141579c9eacc045f190fc289
+)
+[2026-01-14 16:03:32] info: 	z2m: Starting zigbee-herdsman (6.3.2)
+[2026-01-14 16:03:32] info: 	zh:zstack:znp: Opening SerialPort with {"path":"/dev/ttyACM0","baudRate":115200,"rtscts":false,"autoOpen":false}
+[2026-01-14 16:03:32] info: 	zh:zstack:znp: Serialport opened
+[2026-01-14 16:03:33] info: 	zh:zstack:znp: Writing CC2530/CC2531 skip bootloader payload
+[2026-01-14 16:03:34] info: 	zh:zstack:znp: Skip bootloader for CC2652/CC1352
+[2026-01-14 16:03:34] error: 	z2m: Error while starting zigbee-herdsman
+[2026-01-14 16:03:34] error: 	z2m: Failed to start zigbee-herdsman
+[2026-01-14 16:03:34] error: 	z2m: Check https://www.zigbee2mqtt.io/guide/installation/20_zigbee2mqtt-fails-to-start_crashes-runtime.html for possible solutions
+[2026-01-14 16:03:34] error: 	z2m: Exiting...
+[2026-01-14 16:03:34] error: 	z2m: Error: Error: Not supported, cannot set

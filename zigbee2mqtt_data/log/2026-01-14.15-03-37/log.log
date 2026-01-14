@@ -1,0 +1,25 @@
+[2026-01-14 16:03:37] info: 	z2m: Logging to console, file (filename: log.log)
+[2026-01-14 16:03:37] info: 	z2m: Starting Zigbee2MQTT version 2.6.3 (commit #6e001b48ec278c6c141579c9eacc045f190fc289
+)
+[2026-01-14 16:03:37] info: 	z2m: Starting zigbee-herdsman (6.3.2)
+[2026-01-14 16:03:37] info: 	zh:zstack:znp: Opening SerialPort with {"path":"/dev/ttyACM0","baudRate":115200,"rtscts":false,"autoOpen":false}
+[2026-01-14 16:03:37] info: 	zh:zstack:znp: Serialport opened
+[2026-01-14 16:03:39] info: 	z2m: zigbee-herdsman started (resumed)
+[2026-01-14 16:03:39] info: 	z2m: Coordinator firmware version: '{"meta":{"maintrel":3,"majorrel":2,"minorrel":6,"product":0,"revision":20201127,"transportrev":2},"type":"ZStack12"}'
+[2026-01-14 16:03:39] info: 	z2m: 0xa4c138d295489bad (0xa4c138d295489bad): ZMS-102 - Tuya Motion sensor (EndDevice)
+[2026-01-14 16:03:39] info: 	z2m: 0x086bd7fffe2a0491 (0x086bd7fffe2a0491): Not supported (Unknown)
+[2026-01-14 16:03:39] info: 	z2m: Currently 2 devices are joined.
+[2026-01-14 16:03:39] info: 	z2m: Connecting to MQTT server at mqtt://localhost:1883
+[2026-01-14 16:03:39] info: 	z2m: Connected to MQTT server
+[2026-01-14 16:03:39] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/state', payload '{"state":"online"}'
+[2026-01-14 16:03:39] info: 	z2m: Started frontend on port 8080
+[2026-01-14 16:03:39] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/0xa4c138d295489bad', payload '{"battery":84,"battery_low":false,"keep_time":30,"occupancy":false,"sensitivity":"medium","voltage":2900}'
+[2026-01-14 16:03:39] info: 	z2m: Zigbee2MQTT started!
+[2026-01-14 16:08:27] info: 	z2m:mqtt: MQTT publish: topic 'zigbee2mqtt/bridge/state', payload '{"state":"offline"}'
+[2026-01-14 16:08:27] info: 	z2m: Disconnecting from MQTT server
+[2026-01-14 16:08:27] info: 	z2m: Stopping zigbee-herdsman...
+[2026-01-14 16:08:27] info: 	zh:controller: Wrote coordinator backup to '/app/data/coordinator_backup.json'
+[2026-01-14 16:08:27] info: 	zh:zstack:znp: closing
+[2026-01-14 16:08:28] info: 	zh:zstack:znp: Port closed
+[2026-01-14 16:08:28] info: 	z2m: Stopped zigbee-herdsman
+[2026-01-14 16:08:28] info: 	z2m: Stopped Zigbee2MQTT

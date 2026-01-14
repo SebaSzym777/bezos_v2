@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj użytkownika</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='panel.css') }}">
+    <style>
+        .form-wrap {
+            margin-top: 20px;
+        }
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .form-header a {
+            color: #7fd6ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .form-header a:hover {
+            text-decoration: underline;
+        }
+        form.user-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 360px;
+        }
+        label {
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        input[type="text"],
+        input[type="password"],
+        select {
+            background: #050b13;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #f5f5f5;
+            outline: none;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        select:focus {
+            border-color: #00e676;
+            box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.3);
+        }
+        .btn-primary {
+            border: none;
+            border-radius: 999px;
+            padding: 7px 18px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            background: #00d26a;
+            color: #031008;
+            box-shadow: 0 0 16px rgba(0, 210, 106, 0.4);
+            margin-top: 4px;
+        }
+        .btn-primary:hover {
+            background: #12f07f;
+            box-shadow: 0 0 22px rgba(0, 210, 106, 0.6);
+        }
+        .error {
+            margin-top: 8px;
+            color: #ff6b6b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dodaj użytkownika</h1>
+
+        <div class="form-wrap">
+            <div class="form-header">
+                <a href="{{ url_for('home') }}">← Powrót do panelu</a>
+                <a href="{{ url_for('users_list') }}">← Lista użytkowników</a>
+            </div>
+
+            <form class="user-form" action="{{ url_for('users_new') }}" method="POST">
+                <label>
+                    Login:
+                    <input type="text" name="login" required>
+                </label>
+
+                <label>
+                    Hasło:
+                    <input type="password" name="password" required>
+                </label>
+
+                <label>
+                    Rola:
+                    <select name="role">
+                        <option value="user">user</option>
+                        <option value="admin">admin</option>
+                    </select>
+                </label>
+
+                <button class="btn-primary" type="submit">Utwórz użytkownika</button>
+            </form>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
